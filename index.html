@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星愿 · Christmas Tree</title>
+<link rel="icon" href="data:,">
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;overflow:hidden;background:black;color:#dbffe6;font:16px system-ui,sans-serif}
+  canvas {display:block;width:100vw;height:100vh}
+  [hidden] {display:none!important}
+  form,section {position:fixed;left:50%;transform:translate(-50%,-50%)}
+  form {top:94%;display:flex;align-items:center;width:min(78vw,416px);height:min(9vh,52px);
+    border:1px solid #56c88c;border-radius:999px;background:#000b;box-shadow:0 0 24px #4eff8015}
+  form:focus-within {border-color:#c1ffd2;box-shadow:0 0 26px #3ef98e38}
+  input,button {font:inherit;background:none;border:none;color:inherit;padding:0 1.25em;height:100%}
+  input {flex:1;min-width:0;outline:none}
+  input::placeholder {color:#a1d5b2}
+  button {cursor:pointer;color:#a8ffbf}
+  button:hover {color:white;text-shadow:0 0 8px #3cff8d}
+  form button:focus-visible {outline:1px solid #a8ffbf;outline-offset:-4px;border-radius:999px}
+  @media (max-width:420px) {
+    form {width:88vw}
+    form input,form button {padding:0 1em}
+  }
+  @media (max-height:480px) {
+    form {height:min(10vh,42px);font-size:clamp(13px,4vh,16px)}
+  }
+  section {text-align:center;top:50%;width:min(90vw,420px);line-height:1.8}
+  section button {border:1px solid #56c88c;border-radius:24px;padding:9px 24px}
+  aside {position:fixed;top:14px;left:16px;max-width:calc(100vw - 32px);pointer-events:none;
+    font-size:14px;line-height:1.65;background:#03140ef2;padding:10px 16px;border-radius:14px;
+    border:1px solid #245642;font-variant-numeric:tabular-nums}
+  aside small {color:#88dab4;letter-spacing:.06em}
+  aside div {margin-top:2px}
+  aside meter {display:block;margin-top:5px;width:100%;accent-color:#56c88c}
+  #music {position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+    height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:24px;
+    color:#ffe5a6;background:#0e0c07df;border:1px solid #d7ae5666;font-size:13px}
+  #music:hover,#music:focus-visible {color:#fff4d3;border-color:#ffe5a6;text-shadow:0 0 8px #ffc54899}
+  #music svg {width:16px;height:16px;fill:currentColor}
+  #music.playing .note,#music:not(.playing) .sound {display:none}
+  aside {max-width:calc(100vw - 156px)}
+  @media (max-width:720px) {aside {top:58px;max-width:calc(100vw - 32px)}}
+</style>
+</head>
+<body>
+<canvas aria-label="手势互动粒子圣诞树"></canvas>
+<aside hidden><small></small><div></div><meter hidden min="0" max="1" aria-label="动作进度"></meter></aside>
+<form hidden autocomplete="off">
+  <input aria-label="愿望" placeholder="make a wish..." spellcheck="false" autocomplete="off">
+  <button type="submit" lang="en">send</button>
+</form>
+<section hidden role="alert"><p></p><button type="button">重试</button></section>
+<button id="music" type="button" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="note" d="M9 4 21 2v14a4 3 0 1 1-2-2.6V7L11 8.4V18a4 3 0 1 1-2-2.6Z"/>
+    <path class="sound" d="M2 9h4l6-5v16l-6-5H2zM15 8q5 4 0 8l-1-1.5q3-2.5 0-5zM18 5q8 7 0 14l-1.3-1.4q6.5-5.6 0-11.2z"/>
+  </svg>
+  <span>播放音乐</span>
+</button>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
